@@ -4,10 +4,58 @@
 
 FluentBooking use custom database tables to store all the booking data. Here are the list of database tables and it's schema to
 understand overall database design and related data attributes of each model.
-## Schema Design
-<img :src="$withBase('/assets/img/schema-design.png')" alt="Schema Design" />
+
+[//]: # (## Schema Design)
+
+[//]: # (<img :src="$withBase&#40;'/assets/img/schema-design.png'&#41;" alt="Schema Design" />)
 
 ## Database Tables
+
+## _fcal_bookings
+Storing bookings data
+<table cellspacing="0" class="nowrap">
+<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
+<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
+</td></tr><tr class="odd"><th>hash</th><td><span title="">varchar(192)</span> <i>NULL</i></td><td>
+</td></tr><tr><th>calendar_id</th><td><span title="">bigint unsigned</span></td><td>
+</td></tr><tr><th>event_id</th><td><span title="">bigint unsigned</span></td><td>
+</td></tr><tr><th>group_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
+</td></tr><tr><th>parent_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
+</td></tr><tr><th>host_user_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
+</td></tr><tr><th>person_user_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
+</td></tr><tr><th>person_contact_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>person_time_zone</th><td><span title="utf8mb4_unicode_520_ci">varchar(100)</span> <i>NULL</i></td><td>
+</td></tr><tr><th>start_time</th><td><span title="utf8mb4_unicode_520_ci">timestamp</span> <i>NULL</i></td><td>
+</td></tr><tr><th>end_time</th><td><span title="utf8mb4_unicode_520_ci">timestamp</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>slot_minutes</th><td><span title="">int unsigned</span></td><td>
+</td></tr><tr class="odd"><th>first_name</th><td><span title="">varchar(192)</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>last_name</th><td><span title="">varchar(192)</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>email</th><td><span title="">varchar(192)</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>message</th><td><span title="">text</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>internal_note</th><td><span title="">text</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>phone</th><td><span title="">varchar(100)</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>country</th><td><span title="">varchar(100)</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>ip_address</th><td><span title="">varchar(192)</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>browser</th><td><span title="">varchar(192)</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>device</th><td><span title="">varchar(192)</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>other_info</th><td><span title="">longtext</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>location_details</th><td><span title="">longtext</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>cancelled_by</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>status</th><td><span title="">varchar(20)</span> [<b>scheduled</b>]</td><td>
+</td></tr><tr class="odd"><th>source</th><td><span title="">varchar(20)</span> [<b>web</b>]</td><td>
+</td></tr><tr class="odd"><th>booking_type</th><td><span title="">varchar(20)</span> [<b>scheduling</b>]</td><td>
+</td></tr><tr class="odd"><th>event_type</th><td><span title="">varchar(20)</span> [<b>single</b>]</td><td>
+</td></tr><tr class="odd"><th>payment_status</th><td><span title="">varchar(20)</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>payment_method</th><td><span title="">varchar(20)</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>source_url</th><td><span title="">text</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>source_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>utm_source</th><td><span title="">varchar(192)</span> <i>NULL</i> []</td><td>
+</td></tr><tr class="odd"><th>utm_medium</th><td><span title="">varchar(192)</span> <i>NULL</i> []</td><td>
+</td></tr><tr class="odd"><th>utm_campaign</th><td><span title="">varchar(192)</span> <i>NULL</i> []</td><td>
+</td></tr><tr class="odd"><th>utm_term</th><td><span title="">varchar(192)</span> <i>NULL</i> []</td><td>
+</td></tr><tr><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
+</td></tr></tbody></table>
 
 ## _fcal_booking_activity Table
 
@@ -45,340 +93,154 @@ Storing the booking hosts
 Meta table for booking
 <table cellspacing="0" class="nowrap">
 <thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">int unsigned</span> <i>Auto Increment</i></td><td>
+<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
+</td></tr><tr class="odd"><th>booking_id</th><td><span title="utf8mb4_unicode_520_ci">bigint</span> <i>NULL</i></td><td>
+</td></tr><tr><th>meta_key</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span></td><td>
+</td></tr><tr class="odd"><th>value</th><td><span title="utf8mb4_unicode_520_ci">longtext</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
+</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
+</td></tr></tbody></table>
+
+## _fcal_calendar_events
+Table for calendar events
+<table cellspacing="0" class="nowrap">
+<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
+<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
+</td></tr><tr class="odd"><th>hash</th><td><span title="">varchar(192)</span> <i>NULL</i></td><td>
+</td></tr><tr><th>user_id</th><td><span title="">bigint unsigned</span></td><td>
+</td></tr><tr><th>calendar_id</th><td><span title="">bigint unsigned</span></td><td>
+</td></tr><tr><th>duration</th><td><span title="">int unsigned</span></td><td>
 </td></tr><tr class="odd"><th>title</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span></td><td>
 </td></tr><tr><th>slug</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span></td><td>
-</td></tr><tr class="odd"><th>description</th><td><span title="utf8mb4_unicode_520_ci">tinytext</span> <i>NULL</i></td><td>
-</td></tr><tr><th>is_public</th><td><span title="">tinyint(1)</span> <i>NULL</i> <span title="Default value">[<b>0</b>]</span></td><td>
-</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-## _fc_subscriber_pivot
-Pivot Table for subscriber's tag and list relationship
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>subscriber_id</th><td><span title="">bigint unsigned</span></td><td>
-</td></tr><tr><th>object_id</th><td><span title="">bigint unsigned</span></td><td>
-</td></tr><tr class="odd"><th>object_type</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span></td><td>
-</td></tr><tr><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>is_public</th><td><span title="">tinyint(1)</span> <span title="Default value">[<b>1</b>]</span></td><td>
+</td></tr><tr class="odd"><th>media_id</th><td><span title="utf8mb4_unicode_520_ci">bigint unsigned</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>description</th><td><span title="utf8mb4_unicode_520_ci">longtext</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>settings</th><td><span title="utf8mb4_unicode_520_ci">longtext</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>availability_type</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i> <span title="Default Value">[<b>custom</b>]</span></td><td>
+</td></tr><tr class="odd"><th>availability_id</th><td><span title="utf8mb4_unicode_520_ci">bigint unsigned</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(20)</span> <i>NULL</i> <span title="Default Value">[<b>active</b>]</span></td><td>
+</td></tr><tr class="odd"><th>type</th><td><span title="utf8mb4_unicode_520_ci">varchar(20)</span> <i>NULL</i> <span title="Default Value">[<b>free</b>]</span></td><td>
+</td></tr><tr class="odd"><th>color_schema</th><td><span title="utf8mb4_unicode_520_ci">varchar(100)</span> <i>NULL</i> <span title="Default Value">[<b>default</b>]</span></td><td>
+</td></tr><tr class="odd"><th>location_type</th><td><span title="utf8mb4_unicode_520_ci">varchar(100)</span> <i>NULL</i> []</td><td>
+</td></tr><tr class="odd"><th>location_heading</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i> </td><td>
+</td></tr><tr class="odd"><th>location_settings</th><td><span title="utf8mb4_unicode_520_ci">longtext</span> <i>NULL</i> </td><td>
+</td></tr><tr class="odd"><th>event_type</th><td><span title="utf8mb4_unicode_520_ci">varchar(20)</span> <span class="Default Value">[<b>single</b>]</span></td><td>
+</td></tr><tr class="odd"><th>is_display_spots</th><td><span title="utf8mb4_unicode_520_ci">tinyint(1)</span> <span class="Default Value">[<b>0</b>]</span></td><td>
+</td></tr><tr class="odd"><th>max_book_per_slot</th><td><span title="utf8mb4_unicode_520_ci">int unsigned</span> <span class="Default Value">[<b>1</b>]</span></td><td>
 </td></tr><tr><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
 </td></tr><tr class="odd"><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
 </td></tr></tbody></table>
 
-## _fc_subscriber_meta
-Meta table for subscribers
+## _fcal_calendars
+Calendar table
 <table cellspacing="0" class="nowrap">
 <thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
 <tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>subscriber_id</th><td><span title="">bigint unsigned</span></td><td>
-</td></tr><tr><th>created_by</th><td><span title="">bigint unsigned</span></td><td>
-</td></tr><tr class="odd"><th>object_type</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>option</b>]</span></td><td>
+</td></tr><tr class="odd"><th>hash</th><td><span title="">varchar(192)</span> <i>NULL</i></td><td>
+</td></tr><tr><th>user_id</th><td><span title="">bigint unsigned</span></td><td>
+</td></tr><tr><th>account_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>parent_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
+</td></tr><tr><th>title</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span></td><td>
+</td></tr><tr><th>slug</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span></td><td>
+</td></tr><tr class="odd"><th>media_id</th><td><span title="utf8mb4_unicode_520_ci">bigint unsigned</span> <i>NULL</i></td><td>
+</td></tr><tr><th>description</th><td><span title="">longtext</span> <i>NULL</i></td><td>
+</td></tr><tr><th>settings</th><td><span title="">longtext</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(20)</span> <span title="Default value">[<b>active</b>]</span></td><td>
+</td></tr><tr class="odd"><th>type</th><td><span title="utf8mb4_unicode_520_ci">varchar(20)</span> <span title="Default value">[<b>simple</b>]</span></td><td>
+</td></tr><tr><th>event_type</th><td><span title="utf8mb4_unicode_520_ci">varchar(20)</span> <span title="Default value">[<b>scheduling</b>]</span></td><td>
+</td></tr><tr><th>account_type</th><td><span title="utf8mb4_unicode_520_ci">varchar(20)</span> <span title="Default value">[<b>free</b>]</span></td><td>
+</td></tr><tr><th>visibility</th><td><span title="utf8mb4_unicode_520_ci">varchar(20)</span> <span title="Default value">[<b>public</b>]</span></td><td>
+</td></tr><tr><th>author_timezone</th><td><span title="utf8mb4_unicode_520_ci">timestamp</span> <i>NULL</i> <span title="Default value">[<b>UTC</b>]</span></td><td>
+</td></tr><tr><th>max_book_per_slot</th><td><span title="utf8mb4_unicode_520_ci">int unsigned</span> <span title="Default value">[<b>1</b>]</span></td><td>
+</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
+</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
+</td></tr></tbody></table>
+
+
+## _fcal_meta
+For storing booking settings
+
+<table cellspacing="0" class="nowrap">
+<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
+<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
+</td></tr><tr class="odd"><th>object_type</th><td><span title="">verchar(50)</span></td><td>
+</td></tr><tr><th>object_id</th><td><span title="">bigint</span> <i>NULL</i></td><td>
 </td></tr><tr><th>key</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span></td><td>
 </td></tr><tr class="odd"><th>value</th><td><span title="utf8mb4_unicode_520_ci">longtext</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
+</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
+</td></tr></tbody></table>
+
+## _fcal_order_items
+This table stores booking order items.
+<table cellspacing="0" class="nowrap">
+<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
+<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
+</td></tr><tr class="odd"><th>order_id</th><td><span title="">bigint unsigned</span> <span title="Default value">[<b>0</b>]</span></td><td>
+</td></tr><tr class="odd"><th>booking_id</th><td><span title="">bigint unsigned</span> <span title="Default value">[<b>0</b>]</span></td><td>
+</td></tr><tr><th>item_name</th><td><span title="utf8mb4_unicode_520_ci">text</span></td><td>
+</td></tr><tr class="odd"><th>quantity</th><td><span title="utf8mb4_unicode_520_ci">int</span> <span title="Default value">[<b>0</b>]</span></td><td>
+</td></tr><tr><th>item_price</th><td><span title="utf8mb4_unicode_520_ci">decimal(18,9)</span> <span title="Default value">[<b>0.000000000</b>]</span></td><td>
+</td></tr><tr><th>item_total</th><td><span title="utf8mb4_unicode_520_ci">decimal(18,9)</span> <span title="Default value">[<b>0.000000000</b>]</span></td><td>
+</td></tr><tr><th>rate</th><td><span title="utf8mb4_unicode_520_ci">decimal(18,9)</span> <span title="Default value">[<b>0.000000000</b>]</span></td><td>
+</td></tr><tr class="odd"><th>line_meta</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
+</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
+</td></tr></tbody></table>
+
+## _fcal_orders
+This table stores booking orders.
+
+<table cellspacing="0" class="nowrap">
+<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
+<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
+</td></tr><tr class="odd"><th>status</th><td><span title="">varchar(20)</span> <span title="Default value">[<b>draft</b>]</span></td><td>
+</td></tr><tr><th>parent_id</th><td><span title="utf8mb4_unicode_520_ci">bigint unsigned</span></td><td>
+</td></tr><tr class="odd"><th>order_number</th><td><span title="">varchar(255)</span> []</td><td>
+</td></tr><tr><th>type</th><td><span title="">varchar(20)</span> <span title="Default value">[<b>sale</b>]</span></td><td>
+</td></tr><tr class="odd"><th>customer_id</th><td><span title="utf8mb4_unicode_520_ci">bigint unsigned</span></td><td>
+</td></tr><tr><th>payment_method</th><td><span title="utf8mb4_unicode_520_ci">varchar(100)</span></td><td>
+</td></tr><tr><th>payment_mode</th><td><span title="utf8mb4_unicode_520_ci">varchar(100)</span></td><td>
+</td></tr><tr><th>payment_method_type</th><td><span title="utf8mb4_unicode_520_ci">varchar(100)</span></td><td>
+</td></tr><tr><th>payment_method_title</th><td><span title="utf8mb4_unicode_520_ci">varchar(100)</span></td><td>
+</td></tr><tr><th>currency</th><td><span title="utf8mb4_unicode_520_ci">varchar(10)</span></td><td>
+</td></tr><tr class="odd"><th>subtotal</th><td><span title="utf8mb4_unicode_520_ci">decimal(18,9)</span> <span title="Default value">[<b>0.000000000</b>]</span></td><td>
+</td></tr><tr class="odd"><th>discount_tax</th><td><span title="utf8mb4_unicode_520_ci">decimal(18,9)</span> <span title="Default value">[<b>0.000000000</b>]</span></td><td>
+</td></tr><tr class="odd"><th>discount_total</th><td><span title="utf8mb4_unicode_520_ci">decimal(18,9)</span> <span title="Default value">[<b>0.000000000</b>]</span></td><td>
+</td></tr><tr class="odd"><th>shipping_tax</th><td><span title="utf8mb4_unicode_520_ci">decimal(18,9)</span> <span title="Default value">[<b>0.000000000</b>]</span></td><td>
+</td></tr><tr class="odd"><th>shipping_total</th><td><span title="utf8mb4_unicode_520_ci">decimal(18,9)</span> <span title="Default value">[<b>0.000000000</b>]</span></td><td>
+</td></tr><tr class="odd"><th>tax_total</th><td><span title="utf8mb4_unicode_520_ci">decimal(18,9)</span> <span title="Default value">[<b>0.000000000</b>]</span></td><td>
+</td></tr><tr class="odd"><th>total_amount</th><td><span title="utf8mb4_unicode_520_ci">decimal(18,9)</span> <span title="Default value">[<b>0.000000000</b>]</span></td><td>
+</td></tr><tr class="odd"><th>total_paid</th><td><span title="utf8mb4_unicode_520_ci">decimal(18,9)</span> <span title="Default value">[<b>0.000000000</b>]</span></td><td>
+</td></tr><tr class="odd"><th>rate</th><td><span title="utf8mb4_unicode_520_ci">decimal(18,9)</span> <span title="Default value">[<b>0.000000000</b>]</span></td><td>
+</td></tr><tr><th>note</th><td><span title="utf8mb4_unicode_520_ci">text</span></td><td>
+</td></tr><tr><th>ip_address</th><td><span title="utf8mb4_unicode_520_ci">text</span></td><td>
+</td></tr><tr class="odd"><th>completed_at</th><td><span title="">datetime</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>refunded_at</th><td><span title="">datetime</span> <i>NULL</i></td><td>
+</td></tr><tr><th>uuid</th><td><span title="">varchar(100)</span></td><td>
 </td></tr><tr><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
 </td></tr><tr class="odd"><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
 </td></tr></tbody></table>
 
-## _fc_subscriber_notes
-Subscriber's Note table
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>subscriber_id</th><td><span title="">bigint unsigned</span></td><td>
-</td></tr><tr><th>parent_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>created_by</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>open</b>]</span></td><td>
-</td></tr><tr class="odd"><th>type</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>note</b>]</span></td><td>
-</td></tr><tr><th>is_private</th><td><span title="">tinyint</span> <i>NULL</i> <span title="Default value">[<b>1</b>]</span></td><td>
-</td></tr><tr class="odd"><th>title</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>description</th><td><span title="utf8mb4_unicode_520_ci">longtext</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-
-## _fc_subscriber_notes
-Subscriber's Note table
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>subscriber_id</th><td><span title="">bigint unsigned</span></td><td>
-</td></tr><tr><th>parent_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>created_by</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>open</b>]</span></td><td>
-</td></tr><tr class="odd"><th>type</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>note</b>]</span></td><td>
-</td></tr><tr><th>is_private</th><td><span title="">tinyint</span> <i>NULL</i> <span title="Default value">[<b>1</b>]</span></td><td>
-</td></tr><tr class="odd"><th>title</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>description</th><td><span title="utf8mb4_unicode_520_ci">longtext</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-## _fc_campaigns
-Campaigns Table. This table store email campaigns, sequence emails, email action from automation
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>parent_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>type</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <span title="Default value">[<b>campaign</b>]</span></td><td>
-</td></tr><tr class="odd"><th>title</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span></td><td>
-</td></tr><tr><th>available_urls</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>slug</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span></td><td>
-</td></tr><tr><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span></td><td>
-</td></tr><tr class="odd"><th>template_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>email_subject</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>email_pre_header</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>email_body</th><td><span title="utf8mb4_unicode_520_ci">longtext</span></td><td>
-</td></tr><tr class="odd"><th>recipients_count</th><td><span title="">int</span> <span title="Default value">[<b>0</b>]</span></td><td>
-</td></tr><tr><th>delay</th><td><span title="">int</span> <i>NULL</i> <span title="Default value">[<b>0</b>]</span></td><td>
-</td></tr><tr class="odd"><th>utm_status</th><td><span title="">tinyint(1)</span> <i>NULL</i> <span title="Default value">[<b>0</b>]</span></td><td>
-</td></tr><tr><th>utm_source</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>utm_medium</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>utm_campaign</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>utm_term</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>utm_content</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>design_template</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>scheduled_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>settings</th><td><span title="utf8mb4_unicode_520_ci">longtext</span> <i>NULL</i></td><td>
-</td></tr><tr><th>created_by</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-## _fc_campaign_emails
-Store individual emails of a campaign
+## _fcal_transactions
+Order Transactions table
 
 <table cellspacing="0" class="nowrap">
 <thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
 <tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>campaign_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>email_type</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>campaign</b>]</span></td><td>
-</td></tr><tr class="odd"><th>subscriber_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>email_subject_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>email_address</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span></td><td>
-</td></tr><tr><th>email_subject</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>email_body</th><td><span title="utf8mb4_unicode_520_ci">longtext</span> <i>NULL</i></td><td>
-</td></tr><tr><th>email_headers</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>is_open</th><td><span title="">tinyint(1)</span> <span title="Default value">[<b>0</b>]</span></td><td>
-</td></tr><tr><th>is_parsed</th><td><span title="">tinyint(1)</span> <span title="Default value">[<b>0</b>]</span></td><td>
-</td></tr><tr class="odd"><th>click_counter</th><td><span title="">int</span> <i>NULL</i></td><td>
-</td></tr><tr><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <span title="Default value">[<b>draft</b>]</span></td><td>
-</td></tr><tr class="odd"><th>note</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr><th>scheduled_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>email_hash</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-## _fc_campaign_url_metrics
-Email Open/Click Tracking Table
-
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>url_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>campaign_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>subscriber_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>type</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>click</b>]</span></td><td>
-</td></tr><tr class="odd"><th>ip_address</th><td><span title="utf8mb4_unicode_520_ci">varchar(30)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>country</th><td><span title="utf8mb4_unicode_520_ci">varchar(40)</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>city</th><td><span title="utf8mb4_unicode_520_ci">varchar(40)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>counter</th><td><span title="">int unsigned</span> <span title="Default value">[<b>1</b>]</span></td><td>
-</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-
-## _fc_sequence_tracker
-Tracking Database for Email Sequences
-
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>campaign_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>last_sequence_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>subscriber_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>next_sequence_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>active</b>]</span></td><td>
-</td></tr><tr><th>type</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>sequence_tracker</b>]</span></td><td>
-</td></tr><tr class="odd"><th>last_executed_time</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr><th>next_execution_time</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>notes</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-## _fc_funnels
-Automation / Funnel Storage Table
-
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>type</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <span title="Default value">[<b>funnel</b>]</span></td><td>
-</td></tr><tr><th>title</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span></td><td>
-</td></tr><tr class="odd"><th>trigger_name</th><td><span title="utf8mb4_unicode_520_ci">varchar(150)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>draft</b>]</span></td><td>
-</td></tr><tr class="odd"><th>conditions</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr><th>settings</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>created_by</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-
-## _fc_funnel_sequences
-Automation / Funnel Sequences Storage Table
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>funnel_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>parent_id</th><td><span title="">bigint unsigned</span> <i>NULL</i> <span title="Default value">[<b>0</b>]</span></td><td>
-</td></tr><tr class="odd"><th>action_name</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>condition_type</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>type</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>sequence</b>]</span></td><td>
-</td></tr><tr><th>title</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>description</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>draft</b>]</span></td><td>
-</td></tr><tr class="odd"><th>conditions</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr><th>settings</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>note</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr><th>delay</th><td><span title="">int unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>c_delay</th><td><span title="">int unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>sequence</th><td><span title="">int unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>created_by</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-## _fc_funnel_subscribers
-Funnel Sequence - Funnel - Subscriber Relationship DB Table
-
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>funnel_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>starting_sequence_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>next_sequence</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>subscriber_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>last_sequence_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>next_sequence_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>last_sequence_status</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>pending</b>]</span></td><td>
-</td></tr><tr><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>active</b>]</span></td><td>
-</td></tr><tr class="odd"><th>type</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>funnel</b>]</span></td><td>
-</td></tr><tr><th>last_executed_time</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>next_execution_time</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr><th>notes</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>source_trigger_name</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>source_ref_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-## _fc_funnel_metrics
-Funnel Sequence - Tracking Table for a subscriber
-
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>funnel_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>sequence_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>subscriber_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>benchmark_value</th><td><span title="">bigint unsigned</span> <i>NULL</i> <span title="Default value">[<b>0</b>]</span></td><td>
-</td></tr><tr class="odd"><th>benchmark_currency</th><td><span title="utf8mb4_unicode_520_ci">varchar(10)</span> <i>NULL</i> <span title="Default value">[<b>USD</b>]</span></td><td>
-</td></tr><tr><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span> <i>NULL</i> <span title="Default value">[<b>completed</b>]</span></td><td>
-</td></tr><tr class="odd"><th>notes</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-
-## fc_contact_relations
-This table will be available for extended ecommerce module if you sync the data from Ecommerce / LMS
-
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>subscriber_id</th><td><span title="">bigint unsigned</span></td><td>
-</td></tr><tr><th>provider</th><td><span title="utf8mb4_unicode_520_ci">varchar(100)</span></td><td>
-</td></tr><tr class="odd"><th>provider_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr><th>first_order_date</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>last_order_date</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr><th>total_order_count</th><td><span title="">int</span> <i>NULL</i> <span title="Default value">[<b>0</b>]</span></td><td>
-</td></tr><tr class="odd"><th>total_order_value</th><td><span title="">decimal(10,2)</span> <i>NULL</i> <span title="Default value">[<b>0.00</b>]</span></td><td>
-</td></tr><tr><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(100)</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>commerce_taxonomies</th><td><span title="utf8mb4_unicode_520_ci">longtext</span> <i>NULL</i></td><td>
-</td></tr><tr><th>commerce_coupons</th><td><span title="utf8mb4_unicode_520_ci">longtext</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>meta_col_1</th><td><span title="utf8mb4_unicode_520_ci">mediumtext</span> <i>NULL</i></td><td>
-</td></tr><tr><th>meta_col_2</th><td><span title="utf8mb4_unicode_520_ci">mediumtext</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-
-## fc_contact_relation_items
-This table will be available for extended ecommerce module if you sync the data from Ecommerce / LMS for storing individual record for ecommerce / LMS contacts
-
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>subscriber_id</th><td><span title="">bigint unsigned</span></td><td>
-</td></tr><tr><th>relation_id</th><td><span title="">bigint unsigned</span></td><td>
-</td></tr><tr class="odd"><th>provider</th><td><span title="utf8mb4_unicode_520_ci">varchar(100)</span></td><td>
-</td></tr><tr><th>origin_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>item_id</th><td><span title="">bigint unsigned</span></td><td>
-</td></tr><tr><th>item_sub_id</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>item_value</th><td><span title="">decimal(10,2)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>status</th><td><span title="utf8mb4_unicode_520_ci">varchar(100)</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>item_type</th><td><span title="utf8mb4_unicode_520_ci">varchar(100)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>meta_col</th><td><span title="utf8mb4_unicode_520_ci">mediumtext</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-## fc_smart_links
-For storing SmartLinks and it's configuration
-
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>title</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr><th>short</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>target_url</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr><th>actions</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>notes</th><td><span title="utf8mb4_unicode_520_ci">text</span> <i>NULL</i></td><td>
-</td></tr><tr><th>contact_clicks</th><td><span title="">int</span> <i>NULL</i> <span title="Default value">[<b>0</b>]</span></td><td>
-</td></tr><tr class="odd"><th>all_clicks</th><td><span title="">int</span> <i>NULL</i> <span title="Default value">[<b>0</b>]</span></td><td>
-</td></tr><tr><th>created_by</th><td><span title="">bigint unsigned</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-
-## fc_url_stores
-For storing Email Long Links and short links for tracking
-
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>url</th><td><span title="utf8mb4_unicode_520_ci">tinytext</span></td><td>
-</td></tr><tr><th>short</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span></td><td>
-</td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
-</td></tr></tbody></table>
-
-## fc_meta
-For storing CRM settings
-
-<table cellspacing="0" class="nowrap">
-<thead><tr><th>Column</th><td>Type</td><td>Comment</td></tr></thead>
-<tbody><tr><th>id</th><td><span title="">bigint unsigned</span> <i>Auto Increment</i></td><td>
-</td></tr><tr class="odd"><th>object_type</th><td><span title="utf8mb4_unicode_520_ci">varchar(50)</span></td><td>
-</td></tr><tr><th>object_id</th><td><span title="">bigint</span> <i>NULL</i></td><td>
-</td></tr><tr class="odd"><th>key</th><td><span title="utf8mb4_unicode_520_ci">varchar(192)</span></td><td>
-</td></tr><tr><th>value</th><td><span title="utf8mb4_unicode_520_ci">longtext</span> <i>NULL</i></td><td>
+</td></tr><tr class="odd"><th>object_id</th><td><span title="">bigint unsigned</span> <span title="Default value">[<b>0</b>]</span></td><td>
+</td></tr><tr><th>object_type</th><td><span title="">varchar(100)</span> []</td><td>
+</td></tr><tr><th>transaction_type</th><td><span title="">varchar(255)</span> <i>NULL</i> <span title="Default value">[<b>one_time</b>]</span></td><td>
+</td></tr><tr><th>subscription_id</th><td><span title="">int</span> <i>NULL</i></td><td>
+</td></tr><tr><th>card_last_4</th><td><span title="">int</span> <i>NULL</i></td><td>
+</td></tr><tr><th>card_brand</th><td><span title="">varchar(255)</span> <i>NULL</i></td><td>
+</td></tr><tr><th>vendor_charge_id</th><td><span title="">varchar(192)</span> []</td><td>
+</td></tr><tr><th>payment_method</th><td><span title="">varchar(100)</span> []</td><td>
+</td></tr><tr><th>payment_method_type</th><td><span title="">varchar(100)</span> []</td><td>
+</td></tr><tr><th>status</th><td><span title="">varchar(20)</span> []</td><td>
+</td></tr><tr><th>total</th><td><span title="">decimal(18,9)</span> <span>[<b>0.000000000</b>]</span></td><td>
+</td></tr><tr><th>rate</th><td><span title="">decimal(18,9)</span> <span>[<b>1.00000</b>]</span></td><td>
+</td></tr><tr><th>uuid</th><td><span title="">varchar(100)</span> []</td><td>
+</td></tr><tr><th>meta</th><td><span title="">json</span> <i>NULL</i></td><td>
 </td></tr><tr class="odd"><th>created_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
 </td></tr><tr><th>updated_at</th><td><span title="">timestamp</span> <i>NULL</i></td><td>
 </td></tr></tbody></table>
