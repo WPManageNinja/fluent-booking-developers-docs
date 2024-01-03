@@ -1,6 +1,6 @@
 ---
 title: Developer Docs
-tagline: Resources and tutorials for FluentCRM developer
+tagline: Resources and tutorials for FluentBooking developer
 sidebar: false
 prev: false
 next: false
@@ -9,14 +9,14 @@ pageClass: docs-home
 ---
 
 <section id="home-hero">
-  <h1>FluentCRM Developers Docs</h1>
-  <p>Learn how to extend FluentCRM core to create new integrations or add custom functionalities to your CRM. Here you will find detailed documentation, handy code snippets and full code examples.</p>
+  <h1>FluentBooking Developers Docs</h1>
+  <p>Learn how to extend FluentBooking core to create new integrations or add custom functionalities to your Booking. Here you will find detailed documentation, handy code snippets and full code examples.</p>
 </section>
 
 <section id="home-get-started" class="home-content">
   <div>
     <h2>Architecture</h2>
-    <p>Learn about FluentCRM Data Structure, Framework Basics and how internal Components work together.</p>
+    <p>Learn about FluentBooking Data Structure, Framework Basics and how internal Components work together.</p>
   </div>
   <div>
     <ul>
@@ -30,7 +30,7 @@ pageClass: docs-home
 <section id="home-internals" class="home-content">
   <div>
     <h2>Developer Hooks / Functions</h2>
-    <p>FluentCRM offers numerous easy-to-use hooks, functions and PHP API to interact with it's data and underlying API. Learn more about them in the detailed sections</p>
+    <p>FluentBooking offers numerous easy-to-use hooks, functions and PHP API to interact with it's data and underlying API. Learn more about them in the detailed sections</p>
   </div>
   <div>
     <ul>
@@ -45,7 +45,7 @@ pageClass: docs-home
 
 <section id="home-components" class="home-content">
   <div>
-    <h2>FluentCRM Modules</h2>
+    <h2>FluentBooking Modules</h2>
     <p>FluentCRM's modules are designed in a way that allows for easy extension, allowing you to build integrations in just a few 
     hours(Not in days), and giving you full control of your data.</p>
 </div>

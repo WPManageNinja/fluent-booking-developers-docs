@@ -12,7 +12,7 @@ module.exports = {
     /**
      * Ref：https://v1.vuepress.vuejs.org/config/#title
      */
-    title: 'FluentCRM Developers',
+    title: 'FluentBooking Developers',
 
     /**
      * Ref：https://v1.vuepress.vuejs.org/config/#base
