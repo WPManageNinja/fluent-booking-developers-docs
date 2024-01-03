@@ -11,7 +11,7 @@ FluentBooking offers helper functions and methods to interact with FluentBooking
 ## Built-in FluentBooking DB Models
 All the built-in database models are available at
 
-- `fluent-booking-pro/app/Models/` (Pro version)
+- `FluentBooking\App\Models\`
 
 In this Article we will use `FluentBooking\App\Models\Calendar` model as an example.
 
@@ -90,21 +90,19 @@ $calendar = FluentBooking\App\Models\Calendar::create([
 You can update a model few different way. You can assign property and then call `save()` method
 
 ```php 
-$subscriber = FluentCrm\App\Models\Subscriber::find(1);
+$calendar = FluentBooking\App\Models\Calendar::find(4);
 
-$subscriber->first_name = 'Jewel';
-$subscriber->last_name = 'Shah';
-$subscriber->save();
+$calendar->description = 'Hello There!';
+$calendar->save();
 ```
 
 You can also update with an array
 
 ```php 
-$subscriber = FluentCrm\App\Models\Subscriber::find(1);
+$calendar = FluentBooking\App\Models\Calendar::find(4);
 
-$subscriber->update([
-    'first_name' => 'Jewel',
-    'last_name' => 'Shah'
+$calendar->update([
+    'description' => 'Hello There!'
 ]);
 ```
 
@@ -113,11 +111,10 @@ $subscriber->update([
 You can just call the database table column name for accessing the attributes
 
 ```php 
-$subscriber = FluentCrm\App\Models\Subscriber::find(1);
+$calendar = FluentBooking\App\Models\Calendar::find(4);
 
-$firstName = $subscriber->first_name;
-$lastName = $subscriber->last_name;
-$email = $subscriber->email;
+$title       = $calendar->title;
+$description = $calendar->description;
 ```
 
 # Deleting Models
@@ -125,8 +122,8 @@ $email = $subscriber->email;
 To delete a model, call the delete method on a model instance:
 
 ```php 
-  $subscriber = FluentCrm\App\Models\Subscriber::find(1);
-  $subscriber->delete();
+  $calendar = FluentBooking\App\Models\Calendar::find(4);
+  $calendar->delete();
 ```
 
 ### Deleting Models By Query
@@ -134,58 +131,18 @@ To delete a model, call the delete method on a model instance:
 Of course, you may also run a delete statement on a set of models. In this example, we will delete all flights that are marked as inactive. Like mass updates, mass deletes will not fire any model events for the models that are deleted:
 
 ```php
-FluentCrm\App\Models\Subscriber::where('status', 'unsubscribed')->delete();
+FluentBooking\App\Models\Calendar::where('status', 'inactive')->delete();
 ```
-
-# Query Scopes
-Scopes allow you to define common sets of constraints that you may easily re-use throughout application. For example, you may need to frequently retrieve all subscribers by given statuses.In FluentCRM Subscriber model we already have this scope defined like this.
-
-```php
-
-    /**
-     * Local scope to filter subscribers by search/query string
-     * @param \FluentCrm\Framework\Database\Query\Builder $query
-     * @param array $statuses
-     * @return \FluentCrm\Framework\Database\Query\Builder $query
-     */
-    public function scopeFilterByStatues($query, $statuses)
-    {
-        if ($statuses) {
-            $query->whereIn('status', $statuses);
-        }
-
-        return $query;
-    }
-
-```
-
-Now say you want to get subscribers where status equal subscribed and pending
-
-```php 
-$subsctibers = FluentCrm\App\Models\Subscriber::filterByStatues(['subscribed', 'pending'])->get();
-```
-Please note that, the first letter will be small case.
-
-In the individual model documentation, you will find which FluentCRM models have scopes.
 
 # Relationships
-Database tables are often related to one another. For example, a subscriber has multiple campaign emails, or multiple tags / lists. FluentCRM ORM makes managing and working with these relationships easy.
+Database tables are often related to one another.
 Each Model has predefined relationships and you will find those in the individual model documentation.
 
 ```php 
 
-$subsctiber = FluentCrm\App\Models\Subscriber::find(1);
+$calendar = FluentBooking\App\Models\Calendar::find(4);
 
-// These will return corresponding Tag and List collection
-$subscriberTags = $subsctiber->tags;
-$subscriberLists = $subsctiber->lists;
+// These will return corresponding Booking collection
+$calendarBookings = $calendar->bookings;
 
-```
-
-For a single relation like and `CampaignEmail` belongs to a subscriber
-
-```php 
-
-$campaignEmail = FluentCrm\App\Models\CampaignEmail::find(1);
-$subscriber = $campaignEmail->subscriber; // will return FluentCrm\App\Models\Subscriber
 ```
