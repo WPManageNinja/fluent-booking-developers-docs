@@ -1,11 +1,11 @@
-# Campaign Model
+# Calendar Model
 
-| DB Table Name | {wp_db_prefix}_fc_campaigns                                            |
+| DB Table Name | {wp_db_prefix}_fcal_calendars                                          |
 |---------------|------------------------------------------------------------------------|
 | Schema        | <a :href="$withBase('/database/#fc-campaigns-table')">Check Schema</a> |
-| Source File   | fluent-crm/app/Models/Campaign.php                                     |
-| Name Space    | FluentCrm\App\Models                                                   |
-| Class         | FluentCrm\App\Models\Campaign                                          |
+| Source File   | fluent-booking-pro/app/Models/Calendar.php                             |
+| Name Space    | FluentBooking\App\Models                                               |
+| Class         | FluentBooking\App\Models\Calendar                                      |
 
 ## Attributes
 <table class="nowrap">
@@ -23,13 +23,23 @@
          <td></td>
       </tr>
       <tr>
-         <th>parent_id</th>
+         <th>hash</th>
+         <td>String</td>
+         <td></td>
+      </tr>
+      <tr>
+         <th>user_id</th>
          <td>Integer</td>
          <td></td>
       </tr>
       <tr>
-         <th>type</th>
-         <td>String</td>
+         <th>account_id</th>
+         <td>Integer</td>
+         <td></td>
+      </tr>
+      <tr>
+         <th>parent_id</th>
+         <td>Integer</td>
          <td></td>
       </tr>
       <tr>
@@ -38,13 +48,23 @@
          <td></td>
       </tr>
       <tr>
-         <th>available_urls</th>
+         <th>slug</th>
+         <td>String</td>
+         <td></td>
+      </tr>
+      <tr>
+         <th>media_id</th>
+         <td>Integer</td>
+         <td></td>
+      </tr>
+      <tr>
+         <th>description</th>
          <td>Text</td>
          <td></td>
       </tr>
       <tr>
-         <th>slug</th>
-         <td>String</td>
+         <th>settings</th>
+         <td>Text</td>
          <td></td>
       </tr>
       <tr>
@@ -53,83 +73,33 @@
          <td></td>
       </tr>
       <tr>
-         <th>template_id</th>
+         <th>type</th>
+         <td>String</td>
+         <td></td>
+      </tr>
+      <tr>
+         <th>event_type</th>
+         <td>String</td>
+         <td></td>
+      </tr>
+      <tr>
+         <th>account_type</th>
+         <td>String</td>
+         <td></td>
+      </tr>
+      <tr>
+         <th>visibility</th>
+         <td>String</td>
+         <td></td>
+      </tr>
+      <tr>
+         <th>author_timezone</th>
+         <td>String</td>
+         <td></td>
+      </tr>
+      <tr>
+         <th>max_book_per_slot</th>
          <td>Integer</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>email_subject</th>
-         <td>String</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>email_pre_header</th>
-         <td>String</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>email_body</th>
-         <td>Text</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>recipients_count</th>
-         <td>Integer</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>delay</th>
-         <td>Integer</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>utm_status</th>
-         <td>Boolean</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>utm_source</th>
-         <td>String</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>utm_medium</th>
-         <td>String</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>utm_campaign</th>
-         <td>String</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>utm_term</th>
-         <td>String</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>utm_content</th>
-         <td>String</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>design_template</th>
-         <td>String</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>scheduled_at</th>
-         <td>Date Time</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>last_activity</th>
-         <td>Date Time</td>
-         <td></td>
-      </tr>
-      <tr>
-         <th>settings</th>
-         <td>Text</td>
          <td></td>
       </tr>
       <tr>
@@ -157,111 +127,36 @@ Please check <a href="/database/models/">Model Basic</a> for Common methods.
 
 ```php 
 
-$campaign = FluentCrm\App\Models\Campaign::find(1);
+$calendar = FluentBooking\App\Models\Calendar::find(1);
 
-$campaign->id; // returns id
-$campaign->email; // returns email
+$calendar->id; // returns id
+$calendar->type; // returns type
 .......
 ```
-
-## Scopes
-
-This model has the following scopes that you can use
-
-### ofType($status)
-Filter campaign by status
-
-- Parameters
-    - $status - string
-
-#### Usage:
-
-```php 
-// Get all which has published, draft and archived status
-$campaigns = FluentCrm\App\Models\Campaign::ofType('published')->get();
-```
-
-### archived()
-Filter campaign by status
-
-#### Usage:
-
-```php 
-// Get all campaign which has archived status
-$campaigns = FluentCrm\App\Models\Campaign::archived()->get();
-```
-
 
 ## Relations
 This model has the following relationships that you can use
 
-### template
-Access the associated template of a model
+### event
+Access the associated event of a model
 
-- return `FluentCrm\App\Models\Template` Model Collection
-
-#### Example:
-```php 
-// Accessing Template
-$campaignTemplate = $campaign->template;
-
-// For Filtering by template relationship
-
-// Get Campaigns which has post_status: publish
-$campaigns = FluentCrm\App\Models\Campaign::whereHas('template', function($query) {
-    $query->where('post_status', 'publish');
-})->get();
-
-// Get Campaigns which does not have post_status: publish
-$campaigns = FluentCrm\App\Models\Campaign::whereDoesntHave('template', function($query) {
-    $query->where('post_status', 'publish');
-})->get();
-
-```
-
-### emails
-Access all the associated emails of a model
-
-- return `FluentCrm\App\Models\CampaignEmail` Model Collections
+- return `FluentBooking\App\Models\CalendarSlot` Model Collection
 
 #### Example:
 ```php 
-// Accessing CampaignEmails
-$campaignEmails = $campaign->emails;
+// Accessing Event
+$calendarEvent = $calendar->event;
 
-// For Filtering by tags relationship
-
-// Get Campaigns which has email ids: 1/2/3
-$campaigns = FluentCrm\App\Models\Campaign::whereHas('emails', funtion($query) {
-    $query->whereIn('id', [1,2,3]);
+// Get Calendars which has status: active
+$calendars = FluentBooking\App\Models\Calendar::whereHas('event', function($query) {
+    $query->where('status', 'active');
 })->get();
 
-// Get Campaigns which does not have email ids: 1/2/3
-$campaigns = FluentCrm\App\Models\Campaign::whereDoesntHave('emails', funtion($query) {
-    $query->whereIn('id', [1,2,3]);
+// Get Calendars which does not have status: active
+$calendars = FluentBooking\App\Models\Calendar::whereDoesntHave('event', function($query) {
+    $query->where('status', 'active');
 })->get();
-```
 
-### campaign_emails
-Access all the associated campaign emails which has email_type 'campaign' of a model
-
-- return `FluentCrm\App\Models\CampaignEmail` Model Collections
-
-#### Example:
-```php 
-// Accessing All the emails which has email_type 'campaign' of campaign
-$campaignEmails = $campaign->campaign_emails;
-```
-
-### subjects
-Access all the associated subjects of a Campaign model
-
-- return `FluentCrm\App\Models\Subject` Model Collections
-
-#### Example:
-```php 
-// Accessing All the Subjects of campaign
-$campaignSubjects = $campaign->subjects;
 ```
 
 <hr />

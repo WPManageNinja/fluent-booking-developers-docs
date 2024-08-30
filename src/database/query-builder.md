@@ -1,50 +1,52 @@
-# FluentCRM Query Builder
+# FluentBooking Query Builder
 
 
 ## Introduction
 Fluent's database query builder provides a convenient, fluent interface to creating and running database queries. It can be used to perform most database operations in your application.
 
 ::: tip
-Our Query Builder is compatible the PHP Laravel Framework's Query Builder. If you are familiar with Laravel's Query Builder, you will feel right at home using the FluentCRM's Query Builder.
+Our Query Builder is compatible the PHP Laravel Framework's Query Builder. If you are familiar with Laravel's Query Builder, you will feel right at home using the FluentBooking's Query Builder.
 :::
 ### Example
 Here is an example Fluent Query Builder 
 
 ```php
-$query = fluentCrmDb()->table('fc_contact_relation_items')
-            ->select(['item_value', 'status', 'item_type'])
-            ->where('provider', 'woo')
-            ->whereBetween('created_at', ['2022-12-05 00:00:00', '2022-12-30 23:59:59'])
-            ->when($productId, function ($query) use ($productId) {
-                return $query->where('item_id', $productId);
+$currentMonthTotal = Order::where('status', 'paid')
+            ->whereBetween('created_at', [$startTime, $endTime])
+            ->when($current_user_email, function ($query, $email) {
+                return $query->whereHas('booking', function ($query) use ($email) {
+                    $query->where('email', $email);
+                });
             })
-            ->orderBy('date', 'ASC');
+            ->selectRaw('SUM(total_amount / 100) as total')
+            ->first()
+            ->total;
 ```
 
 
 # Retrieving Results
 
 ### Retrieving All Rows From A Table
-You may use the `table` method on the `fluentCrmDb` function to begin a query. The `table` method returns a fluent query builder instance for the given table, allowing you to chain more constraints onto the query and then finally get the results using the `get` method:
+Get the results using the `get` method:
 
 ```php
 <?php
  
-namespace FluentCrm\App\Http\Controllers;
+namespace FluentBooking\App\Http\Controllers;
  
-class UserController extends Controller
+class CalendarController extends Controller
 {
     /**
-     * Show a list of all the application's subscribers.
+     * Show a list of all the calendars.
      *
      * @return Response
      */
     public function index()
     {
-        $subscribers = fluentCrmDb()->table('fc_subscribers')->get();
+        $calendars = Calendar::get();
  
         return [
-            'subscribers' => $subscribers
+            'calendars' => $calendars
         ];   
     }
 }
@@ -52,8 +54,8 @@ class UserController extends Controller
 The `get` method returns an array containing the results where each result is an instance of the PHP stdClass object. You may access each column's value by accessing the column as a property of the object:
 
 ```php
-foreach ($subscribers as $subscriber) {
-    echo $subscriber->first_name;
+foreach ($calendars as $calendar) {
+    echo $calendar->title;
 }
 ```
 
@@ -61,41 +63,41 @@ foreach ($subscribers as $subscriber) {
 If you just need to retrieve a single row from the database table, you may use the `first` method. This method will return a single stdClass object:
 
 ```php
-$subscriber = fluentCrmDb()->table('fc_subscribers')->where('first_name', 'John')->first();
+$calendar = Calendar::where('title', 'Developer')->first();
  
-echo $subscriber->first_name;
+echo $calendar->title;
 ```
 
 If you don't even need an entire row, you may extract a single value from a record using the `value` method. This method will return the value of the column directly:
 ```php
-$email = fluentCrmDb()->table('fc_subscribers')->where('first_name', 'John')->value('email');
+$description = Calendar::where('title', 'Developer')->value('description');
 ```
 
 ### Retrieving A List Of Column Values
 If you would like to retrieve an array containing the values of a single column, you may use the `pluck` method. In this example, we'll retrieve an array of email:
 
 ```php
-$emails = fluentCrmDb()->table('fc_subscribers')->pluck('email');
+$calendarIds = CalendarSlot::pluck('calendar_id');
  
-foreach ($emails as $email) {
-    echo $email;
+foreach ($calendarIds as $calendarId) {
+    echo $calendarId;
 }
 ```
 
 You may also specify a custom key column for the returned Collection:
 ```php
-$emails = fluentCrmDb()->table('fc_subscribers')->pluck('email', 'id');
+$calendarIds = CalendarSlot::pluck('calendar_id', 'id');
  
-foreach ($emails as $id => $email) {
-    echo $email;
+foreach ($calendarIds as $id => $calendar) {
+    echo $calendar;
 }
 ```
 
 ### Chunking Results
-If you need to work with thousands of database records, consider using the `chunk` method. This method retrieves a small chunk of the results at a time and feeds each chunk into a Closure for processing. This method is very useful for process thousands of records. For example, let's work with the entire `fc_subscribers` table in chunks of 100 records at a time:
+If you need to work with thousands of database records, consider using the `chunk` method. This method retrieves a small chunk of the results at a time and feeds each chunk into a Closure for processing. This method is very useful for process thousands of records. For example, let's work with the entire `fcal_calendar_events` table in chunks of 100 records at a time:
 ```php
-fluentCrmDb()->table('fc_subscribers')->orderBy('id')->chunk(100, function ($subscribers) {
-    foreach ($subscribers as $subscriber) {
+CalendarSlot::orderBy('id')->chunk(100, function ($calendarEvents) {
+    foreach ($calendarEvents as $calendarEvent) {
         //
     }
 });
@@ -103,7 +105,7 @@ fluentCrmDb()->table('fc_subscribers')->orderBy('id')->chunk(100, function ($sub
 
 You may stop further chunks from being processed by returning false from the Closure:
 ```php
-fluentCrmDb()->table('fc_subscribers')->orderBy('id')->chunk(100, function ($subscribers) {
+CalendarSlot::orderBy('id')->chunk(100, function ($calendarEvents) {
     // Process the records...
     
     return false;
@@ -113,23 +115,22 @@ fluentCrmDb()->table('fc_subscribers')->orderBy('id')->chunk(100, function ($sub
 ### Aggregates
 The query builder also provides a variety of aggregate methods such as `count`, `max`, `min`, `avg`, and `sum`. You may call any of these methods after constructing your query:
 ```php
-$subscribers = fluentCrmDb()->table('fc_subscribers')->count();
+$calendars = Calendar::count();
  
-$price = fluentCrmDb()->table('fc_contact_relations')->max('total_order_value');
+$price = OrderItems::max('item_total');
 ```
 
 Of course, you may combine these methods with other clauses:
 ```php
-$price = fluentCrmDb()->table('fc_contact_relations')
-                ->where('provider', 'woo')
-                ->avg('total_order_value');
+$price = OrderItems::where('booking_id', $booking_id)->avg('item_total');
+
 ```
 
 
 ### Determining If Records Exist
 Instead of using the `count` method to determine if any records exist that match your query's constraints, you may use the `exists`:
 ```php
-return fluentCrmDb()->table('fc_contact_relations')->where('provider', 'woo')->exists();
+return Calendar::where('status', 'active')->exists();
 ```
 
 
@@ -138,19 +139,19 @@ return fluentCrmDb()->table('fc_contact_relations')->where('provider', 'woo')->e
 ### Specifying A Select Clause
 Of course, you may not always want to select all columns from a database table. Using the `select` method, you can specify a custom `select` clause for the query:
 ```php
-$subscribers = fluentCrmDb()->table('fc_subscribers')->select('first_name', 'email as user_email')->get();
+$calendars = Calendar::select('title', 'description')->get();
 ```
 
 The `distinct` method allows you to force the query to return distinct results:
 ```php
-$subscribers = fluentCrmDb()->table('fc_subscribers')->distinct()->get();
+$calendars = Calendar::distinct()->get();
 ```
 
 If you already have a query builder instance and wish to add a column to its existing select clause, you may use the `addSelect` method:
 ```php
-$query = fluentCrmDb()->table('fc_subscribers')->select('first_name');
+$query     = Calendar::select('title');
  
-$subscribers = $query->addSelect('email')->get();
+$calendars = $query->addSelect('description')->get();
 ```
 
 
@@ -168,11 +169,18 @@ $subscribers = fluentCrmDb()->table('fc_subscribers')
 Instead of using `fluentCrmDb()->raw`, you may also use the following methods to insert a raw expression into various parts of your query.
 
 #### `selectRaw`
-The `selectRaw` method can be used in place of `select(fluentCrmDb()->raw(...))`. This method accepts an optional array of bindings as its second argument:
+This method accepts an optional array of bindings as its second argument:
 ```php
-$orders = fluentCrmDb()->table('fc_contact_relations')
-                ->selectRaw('total_order_value * ? as price_with_tax', [1.0825])
-                ->get();
+$currentMonthTotal = Order::where('status', 'paid')
+            ->whereBetween('created_at', [$startTime, $endTime])
+            ->when($current_user_email, function ($query, $email) {
+                return $query->whereHas('booking', function ($query) use ($email) {
+                    $query->where('email', $email);
+                });
+            })
+            ->selectRaw('SUM(total_amount / 100) as total')
+            ->first()
+            ->total;
 ```
 
 #### `whereRaw / orWhereRaw`

@@ -24,8 +24,8 @@ module.exports = [
         sidebarDepth: -1,
         children: [
             [
-                '/database/models/campaign',
-                'Campaign Model'
+                '/database/models/calendar',
+                'Calendar Model'
             ],
             [
                 '/database/models/campaign-email',
